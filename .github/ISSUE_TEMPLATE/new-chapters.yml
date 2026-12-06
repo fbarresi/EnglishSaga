@@ -1,0 +1,35 @@
+name: New chapters
+description: Request new saga chapters from a vocabulary list (CSV). Assign the issue to Copilot to import it.
+title: "New chapters: <source / pages>"
+labels: ["vocabulary"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Paste your vocabulary list below. Copilot will clean it up, split it into new chapters,
+        extend the phonetics bonus chapter and open a pull request.
+        See `.github/copilot-instructions.md` for the exact rules.
+  - type: input
+    id: chapters
+    attributes:
+      label: Number of new chapters
+      description: Leave empty to let Copilot decide (about 25-40 entries per chapter).
+      placeholder: "2"
+  - type: textarea
+    id: csv
+    attributes:
+      label: Vocabulary CSV
+      description: |
+        Paste the CSV content inline (attachments are not reliably readable by the agent).
+        Expected columns: English;Deutsch;Seite;Abschnitt (the last two are optional).
+      render: text
+      placeholder: |
+        English;Deutsch;Seite;Abschnitt
+        line;"Linie; Zeile";211;Vocabulary
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional notes
+      description: Optional hints, e.g. a theme for the chapters or entries to skip.

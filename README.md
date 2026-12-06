@@ -42,7 +42,19 @@ All vocabulary lives in [`data/saga.json`](data/saga.json). It's a simple JSON f
 
 - `baseLanguage` is just a label for the UI (e.g. `de`, `fr`, `es`) describing the language of the `translation` field.
 - Each chapter is an independent "round pool" — add as many chapters and words as you like.
-- The example saga included here has **9 chapters and 183 words/phrases** (English → German) to help you get started quickly.
+- The example saga included here has **18 chapters and 483 words/phrases** (English → German), plus a phonetics bonus chapter, to help you get started quickly.
+
+## 🤖 Adding new chapters with Copilot
+
+New vocabulary can be imported semi-automatically with the Copilot coding agent:
+
+1. Open a new issue and choose the **New chapters** template.
+2. Paste the vocabulary CSV (`English;Deutsch;Seite;Abschnitt`) into the form and optionally set the number of chapters.
+3. A maintainer assigns the issue to **Copilot**.
+4. Copilot cleans the data (consistent spelling and separators), skips words that already exist in other chapters, creates the new chapters with titles, extends the phonetics bonus chapter and opens a pull request.
+5. A maintainer reviews the PR (especially chapter titles and the IPA transcriptions) and merges it.
+
+The rules Copilot follows are documented in [`.github/copilot-instructions.md`](.github/copilot-instructions.md).
 
 ## 🍴 Make it your own!
 
