@@ -83,7 +83,10 @@
 
         <div id="quizQuestionArea" class="quiz-question-area">
           <p class="question-kicker" id="questionKicker">Translate to German</p>
-          <h2 id="questionPrompt" class="question-prompt">word</h2>
+          <div class="prompt-row">
+            <h2 id="questionPrompt" class="question-prompt">word</h2>
+            <button id="promptSpeakBtn" type="button" class="speak-btn" aria-label="Listen to the English word" title="Listen" hidden>🔊</button>
+          </div>
 
           <div id="choicesArea" class="choices-area" hidden></div>
 
@@ -96,6 +99,7 @@
         <div id="feedbackArea" class="feedback-area" hidden>
           <div class="feedback-row">
             <p id="feedbackText"></p>
+            <button id="feedbackSpeakBtn" type="button" class="speak-btn" aria-label="Listen to the correct English answer" title="Listen" hidden>🔊</button>
             <button id="nextQuestionBtn" class="btn btn-primary">Next →</button>
           </div>
           <div id="autoAdvanceBar" class="auto-advance-bar" hidden>

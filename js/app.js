@@ -103,6 +103,8 @@
     textAnswerInput: document.getElementById("textAnswerInput"),
     feedbackArea: document.getElementById("feedbackArea"),
     feedbackText: document.getElementById("feedbackText"),
+    promptSpeakBtn: document.getElementById("promptSpeakBtn"),
+    feedbackSpeakBtn: document.getElementById("feedbackSpeakBtn"),
     nextQuestionBtn: document.getElementById("nextQuestionBtn"),
     autoAdvanceBar: document.getElementById("autoAdvanceBar"),
     autoAdvanceFill: document.getElementById("autoAdvanceFill"),
@@ -337,6 +339,44 @@
     renderQuestion();
   }
 
+  function speechSupported() {
+    return "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+  }
+
+  let voices = [];
+  let currentUtterance = null;
+
+  function loadVoices() {
+    if (!speechSupported()) return;
+    voices = window.speechSynthesis.getVoices();
+  }
+
+  function pickEnglishVoice() {
+    const english = voices.filter((v) => v.lang.replace("_", "-").toLowerCase().startsWith("en"));
+    return english.find((v) => v.lang.replace("_", "-").toLowerCase() === "en-gb") || english[0] || null;
+  }
+
+  function speakEnglish(text) {
+    if (!speechSupported() || !text) return;
+    const synth = window.speechSynthesis;
+    if (!voices.length) loadVoices();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "en-GB";
+    const voice = pickEnglishVoice();
+    if (voice) {
+      utterance.voice = voice;
+      utterance.lang = voice.lang;
+    }
+    currentUtterance = utterance; // keep a reference so it is not garbage-collected mid-speech
+
+    const wasBusy = synth.speaking || synth.pending;
+    if (wasBusy) synth.cancel();
+    synth.resume();
+    // Chrome may drop an utterance queued right after cancel()
+    setTimeout(() => synth.speak(utterance), wasBusy ? 60 : 0);
+  }
+
   function currentQuestion() {
     const { round } = appState;
     return round.questions[round.currentIndex];
@@ -369,6 +409,8 @@
     }
 
     el.questionPrompt.textContent = question.prompt;
+    el.feedbackSpeakBtn.hidden = true;
+    el.promptSpeakBtn.hidden = question.type !== QUESTION_TYPES.MC_TO_BASE || !speechSupported();
 
     if (question.type === QUESTION_TYPES.TEXT_TO_ENGLISH) {
       el.choicesArea.hidden = true;
@@ -435,6 +477,8 @@
 
     el.feedbackArea.hidden = false;
     el.feedbackText.className = isCorrect ? "correct" : "incorrect";
+    el.feedbackSpeakBtn.hidden =
+      isCorrect || currentQuestion().type === QUESTION_TYPES.MC_TO_BASE || !speechSupported();
     if (isCorrect) {
       el.feedbackText.textContent = "✅ Correct!";
     } else if (correctAnswerForText) {
@@ -578,11 +622,17 @@
   }
 
   function wireEvents() {
+    if (speechSupported()) {
+      loadVoices();
+      window.speechSynthesis.addEventListener("voiceschanged", loadVoices);
+    }
     el.themeToggleBtn.addEventListener("click", toggleTheme);
 
     el.onboardingForm.addEventListener("submit", handleOnboardingSubmit);
     el.textAnswerForm.addEventListener("submit", handleTextAnswer);
     el.nextQuestionBtn.addEventListener("click", goToNextQuestion);
+    el.promptSpeakBtn.addEventListener("click", () => speakEnglish(currentQuestion().prompt));
+    el.feedbackSpeakBtn.addEventListener("click", () => speakEnglish(currentQuestion().answer));
     el.cancelAutoAdvanceBtn.addEventListener("click", cancelAutoAdvance);
     el.quitQuizBtn.addEventListener("click", quitRound);
     el.retryChapterBtn.addEventListener("click", () => startRound(appState.round.chapterId));
