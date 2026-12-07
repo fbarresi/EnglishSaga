@@ -42,7 +42,7 @@ All vocabulary lives in [`data/saga.json`](data/saga.json). It's a simple JSON f
 
 - `baseLanguage` is just a label for the UI (e.g. `de`, `fr`, `es`) describing the language of the `translation` field.
 - Each chapter is an independent "round pool" — add as many chapters and words as you like.
-- The example saga included here has **18 chapters and 483 words/phrases** (English → German), plus a phonetics bonus chapter, to help you get started quickly.
+- The example saga included here has **18 chapters and 482 words/phrases** (English → German), plus a phonetics bonus chapter, to help you get started quickly.
 
 ## 🤖 Adding new chapters with Copilot
 

@@ -13,14 +13,18 @@ semicolons are quoted). Do the following in a single pull request.
 - Trim whitespace, collapse repeated spaces, use UTF-8 and keep umlauts/ß.
 - **One write mode per text.** Normalise consistently with the existing data:
   - Verbs use the `to ...` form (`to send`), as in existing chapters.
-  - Separate multiple German meanings with `; ` (semicolon + space), never `,` or `/` or ` oder `.
+  - **Exactly one German translation per entry** – pick the single best-matching meaning; never list
+    several (`Glücksbringer; Talisman` → `Glücksbringer`), never use `;`, `,`, ` oder ` or `/` to
+    separate alternatives (gender/plural hints like `Lehrer/-in`, `sein/-e` are fine).
   - Keep German gender/plural hints as in the source (`Lehrer/-in`, `Hausaufgabe(n)`).
   - Use the same spelling variant as existing chapters (British English: `colour`, `practise`).
   - Keep the original capitalisation of proper nouns and school subjects; otherwise lowercase.
-  - Keep phrases/sentences with their punctuation (`Here you are.`).
-  - Remove stray quotes, trailing punctuation that is not part of the phrase, and BOM characters.
+  - Remove trailing punctuation (`.`, `!`, `?`, `,`, `;`) from both `en` and `translation`, also for
+    phrases/sentences (`Here you are.` → `Here you are`, `Mir geht's gut.` → `Mir geht's gut`).
+    Keep internal punctuation such as apostrophes, commas inside a sentence and a trailing `...`.
+  - Remove stray quotes and BOM characters.
 - Remove duplicates inside the CSV itself (same English text, case-insensitive). If the same English
-  word has different translations, merge them into one entry joined with `; `.
+  word has different translations, keep only the best-matching one.
 
 ### 2. Check for duplicates in existing chapters
 - Compare every entry (English text, case-insensitive, ignoring a leading `to `) against **all words in
